@@ -23,6 +23,7 @@ body{font-family:'Segoe UI',Inter,Arial,sans-serif;background:var(--creme);color
 .drop{display:block;border:2px dashed #cfc9b8;border-radius:12px;padding:2.4rem 1.2rem;text-align:center;background:#fbfaf7;cursor:pointer;transition:.2s}
 .drop:hover,.drop.over{border-color:var(--ouro);background:#fdfaf0}
 .drop .ico{font-size:2.4rem;color:var(--ouro)}
+.drop b,.drop small{display:block}
 .drop b{display:block;margin-top:.5rem;color:var(--navy)}
 .drop small{color:var(--mut)}
 input[type=file]{display:none}
@@ -65,12 +66,12 @@ footer{text-align:center;color:var(--mut);font-size:.72rem;padding:1.2rem}
         <h2><i class="fa-solid fa-file-arrow-up"></i> Importar relatório de folha</h2>
         <p class="sub">Envie o PDF da relação de contribuição (Mastermaq ou similar). O arquivo é lido <b>no seu navegador</b> — nada é enviado para servidor.
         Pode ser extenso; a consolidação por competência é automática.</p>
-        <label class="drop" id="drop">
+        <div class="drop" id="drop">
             <div class="ico">📄</div>
             <b id="drop-txt">Arraste o PDF aqui ou clique para escolher</b>
             <small>Você pode adicionar vários arquivos (empresas/competências diferentes)</small>
-            <input type="file" id="file" accept="application/pdf,.pdf" multiple>
-        </label>
+        </div>
+        <input type="file" id="file" accept="application/pdf,.pdf" multiple style="display:none">
         <div class="acoes no-print">
             <button class="btn btn-ouro" id="btn-csv" disabled>⬇ CSV</button>
             <button class="btn btn-sec" id="btn-print" disabled>🖨 Imprimir / PDF</button>
