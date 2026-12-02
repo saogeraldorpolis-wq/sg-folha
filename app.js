@@ -33,12 +33,14 @@ async function linhasDoPdf(pdfjsDoc) {
 }
 
 function empresaDoDoc(linhas) {
-    // razão social = linha em CAIXA ALTA, sem dígitos/barras (ignora rodapé,
-    // datas e títulos com letras minúsculas)
+    // razão social = linha em CAIXA ALTA sem dígitos/barras que se REPETE nas
+    // páginas (cabeçalho do relatório). Ignora rodapé, datas e títulos.
+    const freq = {};
     for (const l of linhas)
-        if (/^[A-ZÀ-Ú0-9 .&'-]{5,}$/.test(l) && !/[/\d]|Mastermaq/i.test(l))
-            return l.trim();
-    return '';
+        if (/^[A-ZÀ-Ú0-9 .,&'()-]{5,}$/.test(l) && !/[/\d]|Mastermaq|CENTRO|C.DIGO|NOME|TIPO|M.S|FGTS|AL.QUOTA|VALOR|DEPARTAMENTO/i.test(l))
+            freq[l.trim()] = (freq[l.trim()] || 0) + 1;
+    const best = Object.entries(freq).sort((a, b) => b[1] - a[1])[0];
+    return best ? best[0] : '';
 }
 
 function parseArquivo(linhas) {
@@ -105,6 +107,11 @@ function render() {
     const tem = ARQ.length > 0;
     $('#btn-csv').disabled = $('#btn-print').disabled = $('#btn-limpar').disabled = !tem;
     if (!tem) { $('#status').textContent = ''; return; }
+
+    // cabeçalho do documento impresso
+    const nomes = [...new Set(ARQ.map(a => a.empresa || a.arquivo))];
+    $('#ph-empresa').textContent = nomes.join('  ·  ');
+    $('#ph-data').textContent = new Date().toLocaleString('pt-BR');
 
     // consolidado global
     if (ARQ.length > 1) {

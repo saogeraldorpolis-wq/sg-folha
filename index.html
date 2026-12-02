@@ -48,11 +48,17 @@ tr.tot td{font-weight:700;background:#f4f1e8;color:var(--navy)}
 .hid{display:none}
 .empresa-t{font-size:.95rem;font-weight:700;color:var(--navy);margin-bottom:.3rem}
 footer{text-align:center;color:var(--mut);font-size:.72rem;padding:1.2rem}
+#print-header{display:none}
 @media print{
-    body{background:#fff}
-    .topo,.drop,.acoes,.no-print{display:none!important}
+    @page{margin:0}
+    body{background:#fff;padding:1.6cm}
+    .topo,.drop,.acoes,.no-print,.card-import{display:none!important}
     .card{box-shadow:none;border-color:#ccc}
     .wrap{margin:0;max-width:none}
+    #print-header{display:block;margin-bottom:1.2rem;border-bottom:2px solid #1e2a4a;padding-bottom:.8rem}
+    #print-header h1{font-size:1.25rem;color:#1e2a4a;margin-bottom:.2rem}
+    #print-header h2{font-size:.95rem;margin-bottom:.35rem}
+    #print-header p{font-size:.78rem;margin-bottom:.15rem}
 }
 </style>
 </head>
@@ -63,7 +69,15 @@ footer{text-align:center;color:var(--mut);font-size:.72rem;padding:1.2rem}
     <p>Consolidação de remuneração e FGTS por competência</p>
 </header>
 <div class="wrap">
-    <div class="card">
+    <div id="print-header">
+        <h1 id="ph-empresa"></h1>
+        <h2>Relação de remuneração bruta e contribuição de FGTS por competência</h2>
+        <p>Relatório auxiliar para o preenchimento do <b>PGDAS-D</b>: a partir da competência 11/2026, as empresas do
+        Simples Nacional devem informar a <b>folha bruta + incidências sobre a folha dos últimos 12 meses</b>.</p>
+        <p class="mut">Gerado em <span id="ph-data"></span> · Valores extraídos da relação de contribuição de FGTS
+        ("Remuneração" = base de cálculo do FGTS) · Custo total = remuneração + FGTS, 13º salário somado na competência do mês.</p>
+    </div>
+    <div class="card card-import">
         <h2><i class="fa-solid fa-file-arrow-up"></i> Importar relatório de folha</h2>
         <p class="sub">Envie o PDF da relação de contribuição (Mastermaq ou similar). O arquivo é lido <b>no seu navegador</b> — nada é enviado para servidor.
         Pode ser extenso; a consolidação por competência é automática.</p>
@@ -88,6 +102,6 @@ footer{text-align:center;color:var(--mut);font-size:.72rem;padding:1.2rem}
 if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
     'pdf.worker.min.js';
 </script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
