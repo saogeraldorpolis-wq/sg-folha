@@ -82,24 +82,20 @@ function tabela(compMap) {
     let T = { funcs: new Set(), base: 0, fgts: 0, b13: 0, f13: 0 };
     const linhasHtml = meses.map(m => {
         const c = compMap.get(m); T = tot(T, c);
-        return `<tr><td><b>${esc(m)}</b></td><td class="n">${c.funcs.size || '—'}</td>
-            <td class="n">${fmt(c.base)}</td><td class="n">${fmt(c.fgts)}</td>
-            <td class="n"><b>${fmt(c.base + c.fgts)}</b></td></tr>`;
+        const base = c.base + c.b13, fgts = c.fgts + c.f13;
+        const tem13 = (c.b13 || c.f13) ? ' <span class="tag13">c/ 13º</span>' : '';
+        return `<tr><td><b>${esc(m)}</b>${tem13}</td><td class="n">${c.funcs.size || '—'}</td>
+            <td class="n">${fmt(base)}</td><td class="n">${fmt(fgts)}</td>
+            <td class="n"><b>${fmt(base + fgts)}</b></td></tr>`;
     }).join('');
-    const tem13 = meses.some(m => compMap.get(m).b13 || compMap.get(m).f13);
-    const l13 = tem13 ? meses.filter(m => compMap.get(m).b13 || compMap.get(m).f13)
-        .map(m => { const c = compMap.get(m);
-            return `<tr><td><b>${esc(m)}</b> <span class="tag13">13º</span></td><td class="n">—</td>
-            <td class="n">${fmt(c.b13)}</td><td class="n">${fmt(c.f13)}</td>
-            <td class="n"><b>${fmt(c.b13 + c.f13)}</b></td></tr>`; }).join('') : '';
     const custoGeral = T.base + T.fgts + T.b13 + T.f13;
     return `<table><thead><tr><th>Competência</th><th class="n">Funcionários</th>
         <th class="n">Remuneração</th><th class="n">FGTS</th><th class="n">Custo total</th></tr></thead>
-        <tbody>${linhasHtml}${l13}
+        <tbody>${linhasHtml}
         <tr class="tot"><td>TOTAL</td><td class="n">${T.funcs.size}</td>
-            <td class="n">${fmt(T.base)}</td><td class="n">${fmt(T.fgts)}</td>
+            <td class="n">${fmt(T.base + T.b13)}</td><td class="n">${fmt(T.fgts + T.f13)}</td>
             <td class="n">${fmt(custoGeral)}</td></tr></tbody></table>
-        <p class="mut" style="margin-top:.5rem">${tem13 ? 'Linhas marcadas <span class="tag13">13º</span> são parcelas de 13º salário — somadas no total. ' : ''}
+        <p class="mut" style="margin-top:.5rem">Meses marcados <span class="tag13">c/ 13º</span> já incluem as parcelas de 13º salário somadas na competência.
         "Remuneração" = base de cálculo do FGTS (tributável). Custo = remuneração + FGTS.</p>`;
 }
 
