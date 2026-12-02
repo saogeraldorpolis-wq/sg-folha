@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SG Folha — Consolidação por competência</title>
+<style>
+:root{
+    --navy:#1e2a4a; --ouro:#d4af37; --creme:#f7f6f3; --card:#fff;
+    --borda:#e9e6df; --txt:#0f172a; --mut:#6b7280;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Inter,Arial,sans-serif;background:var(--creme);color:var(--txt);min-height:100vh}
+.topo{background:linear-gradient(120deg,#16203c,#1e2a4a);color:#fff;padding:1.4rem 1.2rem;text-align:center}
+.topo img{width:56px;height:56px}
+.topo h1{font-family:Georgia,serif;font-size:1.5rem;letter-spacing:.12em;color:var(--ouro);margin-top:.4rem}
+.topo p{font-size:.8rem;color:#c8c4b8;letter-spacing:.08em}
+.wrap{max-width:1100px;margin:1.6rem auto;padding:0 1rem}
+.card{background:var(--card);border:1px solid var(--borda);border-radius:14px;padding:1.4rem;margin-bottom:1.4rem;box-shadow:0 10px 30px -18px rgba(30,42,74,.25)}
+.card h2{font-size:1.05rem;color:var(--navy);margin-bottom:.4rem;display:flex;align-items:center;gap:.5rem}
+.card h2 i{color:var(--ouro)}
+.sub{font-size:.85rem;color:var(--mut);margin-bottom:1rem}
+.drop{border:2px dashed #cfc9b8;border-radius:12px;padding:2.4rem 1.2rem;text-align:center;background:#fbfaf7;cursor:pointer;transition:.2s}
+.drop:hover,.drop.over{border-color:var(--ouro);background:#fdfaf0}
+.drop .ico{font-size:2.4rem;color:var(--ouro)}
+.drop b{display:block;margin-top:.5rem;color:var(--navy)}
+.drop small{color:var(--mut)}
+input[type=file]{display:none}
+.acoes{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem}
+.btn{border:0;border-radius:9px;padding:.55rem 1rem;font:600 .85rem 'Segoe UI';cursor:pointer;background:var(--navy);color:#fff}
+.btn:hover{filter:brightness(1.1)}
+.btn-sec{background:#fff;color:var(--navy);border:1px solid var(--borda)}
+.btn-ouro{background:linear-gradient(150deg,#d4af37,#e8c96a);color:#1e2a4a}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th,td{border:1px solid var(--borda);padding:.45rem .6rem;text-align:left}
+th{background:#f4f1e8;color:var(--navy);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;background:#f4f1e8;color:var(--navy)}
+.mut{color:var(--mut);font-size:.8rem}
+.tag{display:inline-block;background:#eef3fb;color:#23407a;border-radius:20px;padding:.1rem .6rem;font-size:.72rem;font-weight:600}
+.tag13{background:#fdf3e3;color:#8a5a10}
+.resumo{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
+.kpi{flex:1;min-width:150px;background:#fbfaf7;border:1px solid var(--borda);border-radius:10px;padding:.8rem .9rem}
+.kpi b{display:block;font-size:1.15rem;color:var(--navy);font-variant-numeric:tabular-nums}
+.kpi span{font-size:.72rem;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.hid{display:none}
+.empresa-t{font-size:.95rem;font-weight:700;color:var(--navy);margin-bottom:.3rem}
+footer{text-align:center;color:var(--mut);font-size:.72rem;padding:1.2rem}
+@media print{
+    body{background:#fff}
+    .topo,.drop,.acoes,.no-print{display:none!important}
+    .card{box-shadow:none;border-color:#ccc}
+    .wrap{margin:0;max-width:none}
+}
+</style>
+</head>
+<body>
+<header class="topo">
+    <img src="logo.svg" alt="SG">
+    <h1>SG FOLHA</h1>
+    <p>Consolidação de remuneração e FGTS por competência</p>
+</header>
+<div class="wrap">
+    <div class="card">
+        <h2><i class="fa-solid fa-file-arrow-up"></i> Importar relatório de folha</h2>
+        <p class="sub">Envie o PDF da relação de contribuição (Mastermaq ou similar). O arquivo é lido <b>no seu navegador</b> — nada é enviado para servidor.
+        Pode ser extenso; a consolidação por competência é automática.</p>
+        <label class="drop" id="drop">
+            <div class="ico">📄</div>
+            <b id="drop-txt">Arraste o PDF aqui ou clique para escolher</b>
+            <small>Você pode adicionar vários arquivos (empresas/competências diferentes)</small>
+            <input type="file" id="file" accept="application/pdf,.pdf" multiple>
+        </label>
+        <div class="acoes no-print">
+            <button class="btn btn-ouro" id="btn-csv" disabled>⬇ CSV</button>
+            <button class="btn btn-sec" id="btn-print" disabled>🖨 Imprimir / PDF</button>
+            <button class="btn btn-sec" id="btn-limpar" disabled>🗑 Limpar tudo</button>
+        </div>
+        <div id="status" class="mut" style="margin-top:.8rem"></div>
+    </div>
+    <div id="resultados"></div>
+</div>
+<footer>SG Folha — ferramenta de consolidação · Escritório São Geraldo</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+</script>
+<script src="app.js"></script>
+</body>
+</html>
