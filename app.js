@@ -23,7 +23,7 @@ async function linhasDoPdf(pdfjsDoc) {
         let cur = null;
         for (const it of itens) {
             if (!cur || Math.abs(it.y - cur.y) > 2.5) {
-                cur = { partes: [] };
+                cur = { y: it.y, partes: [] };
                 saida.push(cur);
             }
             cur.partes.push(it);
@@ -33,10 +33,11 @@ async function linhasDoPdf(pdfjsDoc) {
 }
 
 function empresaDoDoc(linhas) {
-    for (const l of linhas) {
-        if (!/Rela|Contribu|Pág|FGTS|\d{2}:\d{2}|\d{2}\/\d{2}\/\d{4}/i.test(l) && l.length > 4)
-            return l.replace(/\s+/g, ' ').trim();
-    }
+    // razão social = linha em CAIXA ALTA, sem dígitos/barras (ignora rodapé,
+    // datas e títulos com letras minúsculas)
+    for (const l of linhas)
+        if (/^[A-ZÀ-Ú0-9 .&'-]{5,}$/.test(l) && !/[/\d]|Mastermaq/i.test(l))
+            return l.trim();
     return '';
 }
 
@@ -122,7 +123,7 @@ function render() {
     for (const a of ARQ) {
         el.insertAdjacentHTML('beforeend', `<div class="card">
             <div class="empresa-t">${esc(a.empresa || a.arquivo)}</div>
-            <div class="sub">${a.linhas} linha(s) lida(s) · ${a.comps.size} competência(s) · ${esc(a.arquivo)}</div>
+            <div class="sub">${a.lidas} linha(s) lida(s) · ${a.comps.size} competência(s) · ${esc(a.arquivo)}</div>
             ${tabela(a.comps)}</div>`);
     }
     $('#status').textContent = `${ARQ.length} arquivo(s) carregado(s).`;

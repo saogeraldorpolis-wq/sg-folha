@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SG Folha — Consolidação por competência</title>
+<link rel="icon" href="logo.svg">
 <style>
 :root{
     --navy:#1e2a4a; --ouro:#d4af37; --creme:#f7f6f3; --card:#fff;
@@ -82,10 +83,10 @@ footer{text-align:center;color:var(--mut);font-size:.72rem;padding:1.2rem}
     <div id="resultados"></div>
 </div>
 <footer>SG Folha — ferramenta de consolidação · Escritório São Geraldo</footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="pdf.min.js"></script>
 <script>
 if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc =
-    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    'pdf.worker.min.js';
 </script>
 <script src="app.js"></script>
 </body>
